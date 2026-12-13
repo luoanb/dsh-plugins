@@ -1,0 +1,5 @@
+# The luoanb bundle layer: inserted after the profile's shipped bundles.
+# Rows reference installed packages by name so Node resolution finds them.
+- insert:
+    - id: luoanb-hello
+      name: '@luoanb/dsh-hello-plugin'

@@ -1,0 +1,17 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .: {}
+
+  packages/bundle:
+    dependencies:
+      '@luoanb/dsh-hello-plugin':
+        specifier: workspace:*
+        version: link:../hello-plugin
+
+  packages/hello-plugin: {}

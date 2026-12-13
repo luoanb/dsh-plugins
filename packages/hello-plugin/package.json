@@ -1,0 +1,11 @@
+{
+  "name": "@luoanb/dsh-hello-plugin",
+  "version": "0.1.0",
+  "description": "Minimal out-of-tree DeepSeek Harness plugin used to verify the bundle pipeline",
+  "type": "module",
+  "main": "index.js",
+  "files": [
+    "index.js"
+  ],
+  "license": "MIT"
+}

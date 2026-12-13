@@ -1,0 +1,23 @@
+{
+  "name": "@luoanb/dsh-bundle",
+  "version": "0.1.0",
+  "description": "Composition layer for the luoanb out-of-tree DeepSeek Harness plugins",
+  "type": "module",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "cordis.patch.yml"
+  ],
+  "dependencies": {
+    "@luoanb/dsh-hello-plugin": "workspace:*"
+  },
+  "engines": {
+    "dsh": ">=0.2.3-alpha.4 <0.3.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "license": "MIT"
+}
