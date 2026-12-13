@@ -38,6 +38,9 @@ importers:
       '@luoanb/dsh-client-frontend-executor':
         specifier: workspace:*
         version: link:../frontend-executor
+      '@luoanb/dsh-client-ui-document-cycle':
+        specifier: workspace:*
+        version: link:../client-ui-document-cycle
       '@luoanb/dsh-client-ui-image-zoom':
         specifier: workspace:*
         version: link:../client-ui-image-zoom
@@ -53,6 +56,12 @@ importers:
       '@luoanb/dsh-loop-rules':
         specifier: workspace:*
         version: link:../loop-rules
+
+  packages/client-ui-document-cycle:
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: 4.2.0-alpha.3
+        version: 4.2.0-alpha.3(@deepseek-ai/cordis-plugin-include@1.2.0)(@deepseek-ai/cordis-plugin-loader@1.2.0)
 
   packages/client-ui-image-zoom:
     devDependencies:

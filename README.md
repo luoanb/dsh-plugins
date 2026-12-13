@@ -58,7 +58,7 @@ Then boot a surface that owns the profile, for example `dsh --profile plugins-de
 | `client-ui-settings-loop-rules` | client | migrated: built through the upstream client preset, boot graph verified |
 | `client-frontend-executor` | client + host | migrated: the harness core now owns the channel protocol and inserts no row; boot graph verified from source |
 | `client-ui-image-zoom` | client | migrated: provides the optional `imageViewer` service; the harness default lightbox stays the fallback |
-| `client-ui-document-cycle` | client | blocked: lives inside core `TextPreview`; needs a toolbar action slot |
+| `client-ui-document-cycle` | client | migrated: provides the optional `documentViewerCycle` policy; the harness keeps the menu fallback |
 | `client-ui-stats` | client | migrated: builds through the upstream preset; not inserted into the bundle (opt-in View) |
 
 Each migrated package is its own package; rows are inserted by `packages/bundle/cordis.patch.yml`.
