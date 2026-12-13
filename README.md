@@ -49,13 +49,19 @@ dsh --profile plugins-dev --dump-config | grep -A3 luoanb
 
 Then boot a surface that owns the profile, for example `dsh --profile plugins-dev`.
 
-## Roadmap (migrated from the harness fork)
+## Migration status
 
-- `loop-counts`, `loop-rules`, `client-ui-settings-loop-rules` — host/client plugins
-- `client-frontend-executor` — client plugin
-- `client-ui-image-zoom`, `client-ui-document-cycle`, `client-ui-stats` — client plugins
+| Package | Kind | Status |
+|---|---|---|
+| `loop-counts` | host | migrated: build, typecheck, 12 tests, row composed |
+| `loop-rules` | host | migrated: build, typecheck, 35 tests, row composed |
+| `client-ui-settings-loop-rules` | client | blocked: needs the harness client build preset (`packages/client/tsdown.client.ts`, unpublished) |
+| `client-frontend-executor` | client + host | blocked: same client preset |
+| `client-ui-image-zoom` | client | blocked: lives inside core `ui-primitives`; needs a lightbox extension point |
+| `client-ui-document-cycle` | client | blocked: lives inside core `TextPreview`; needs a toolbar action slot |
+| `client-ui-stats` | client | not started: lives inside `packages/experimental` |
 
-Each becomes its own package and its rows are inserted by `packages/bundle/cordis.patch.yml`. Client packages use the harness build (tsdown + `dsh.client` declaration) once they carry TypeScript; this skeleton stays plain JavaScript so installation needs no build step.
+Each migrated package is its own package; rows are inserted by `packages/bundle/cordis.patch.yml`.
 
 ## Conventions
 
