@@ -9,7 +9,8 @@
     "cordis.patch.yml"
   ],
   "dependencies": {
-    "@luoanb/dsh-hello-plugin": "workspace:*"
+    "@luoanb/dsh-hello-plugin": "workspace:*",
+    "@luoanb/dsh-loop-counts": "workspace:*"
   },
   "engines": {
     "dsh": ">=0.2.3-alpha.4 <0.3.0"

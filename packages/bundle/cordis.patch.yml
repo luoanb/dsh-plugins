@@ -3,3 +3,5 @@
 - insert:
     - id: luoanb-hello
       name: '@luoanb/dsh-hello-plugin'
+    - id: loop-counts
+      name: '@luoanb/dsh-loop-counts'

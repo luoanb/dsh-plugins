@@ -1,2 +1,9 @@
 packages:
   - packages/*
+
+allowBuilds:
+  koffi: set this to true or false
+
+# koffi ships prebuilt binaries; its install script only fetches them.
+onlyBuiltDependencies:
+  - koffi
