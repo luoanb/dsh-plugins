@@ -18,6 +18,8 @@
     "tsdown": "0.22.2",
     "typescript": "6.0.3",
     "vitest": "4.1.11",
-    "@types/node": "26.6.12"
+    "@types/node": "26.6.12",
+    "tsx": "4.23.13",
+    "oxc-resolver": "11.20.0"
   }
 }

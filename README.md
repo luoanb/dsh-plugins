@@ -55,8 +55,8 @@ Then boot a surface that owns the profile, for example `dsh --profile plugins-de
 |---|---|---|
 | `loop-counts` | host | migrated: build, typecheck, 12 tests, row composed |
 | `loop-rules` | host | migrated: build, typecheck, 35 tests, row composed |
-| `client-ui-settings-loop-rules` | client | blocked: needs the harness client build preset (`packages/client/tsdown.client.ts`, unpublished) |
-| `client-frontend-executor` | client + host | blocked: same client preset |
+| `client-ui-settings-loop-rules` | client | migrated: built through the upstream client preset, boot graph verified |
+| `client-frontend-executor` | client + host | already part of our upstream web-app composition; migrating it needs a fork-side change |
 | `client-ui-image-zoom` | client | blocked: lives inside core `ui-primitives`; needs a lightbox extension point |
 | `client-ui-document-cycle` | client | blocked: lives inside core `TextPreview`; needs a toolbar action slot |
 | `client-ui-stats` | client | not started: lives inside `packages/experimental` |
@@ -82,3 +82,7 @@ node .new-paradigm/governance/tools/project-lifecycle/src/cli.js upgrade --targe
 After installing, run `node .new-paradigm/init.js` once in this project; it installs the mechanism tools' locked dependencies only.
 
 The root `package.json` omits `packageManager` on purpose: the mechanism tools install with their own locked pnpm versions, and a root pin makes pnpm try to switch to a self-managed copy that this host's store cannot satisfy. `.npmrc` therefore disables `manage-package-manager-versions`.
+
+## Client build contract
+
+Client bundles are closure-factory artifacts for the DSH module loader (`window.__ModuleLoader__.load`), so they build through the upstream preset: `tools/client-build.ts` re-exports `packages/client/tsdown.client.ts` from the harness checkout. `tools/upstream-tsdown.mjs` runs that build with the upstream workspace's tsdown, because this workspace's own tsdown resolution fails the preset with an opaque rolldown error. Set `DSH_UPSTREAM` to point at a different checkout.

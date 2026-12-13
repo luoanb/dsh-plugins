@@ -1,9 +1,11 @@
 packages:
   - packages/*
 
-allowBuilds:
-  koffi: set this to true or false
-
 # koffi ships prebuilt binaries; its install script only fetches them.
 onlyBuiltDependencies:
   - koffi
+
+# The upstream client bundle preset targets rolldown 1.1.1 (the version the
+# harness workspace resolves); 1.1.8 fails it with an opaque binding error.
+overrides:
+  rolldown: 1.1.1
