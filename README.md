@@ -59,7 +59,7 @@ Then boot a surface that owns the profile, for example `dsh --profile plugins-de
 | `client-frontend-executor` | client + host | migrated: the harness core now owns the channel protocol and inserts no row; boot graph verified from source |
 | `client-ui-image-zoom` | client | blocked: lives inside core `ui-primitives`; needs a lightbox extension point |
 | `client-ui-document-cycle` | client | blocked: lives inside core `TextPreview`; needs a toolbar action slot |
-| `client-ui-stats` | client | not started: lives inside `packages/experimental` |
+| `client-ui-stats` | client | migrated: builds through the upstream preset; not inserted into the bundle (opt-in View) |
 
 Each migrated package is its own package; rows are inserted by `packages/bundle/cordis.patch.yml`.
 
