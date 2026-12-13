@@ -6,13 +6,31 @@ Out-of-tree DeepSeek Harness (DSH) plugins, composed into a DSH profile as one *
 
 ```
 packages/
-  hello-plugin/   @luoanb/dsh-hello-plugin   minimal host plugin (proves the pipeline)
+  hello-plugin/   @luoanb/dsh-hello-plugin   minimal host plugin (TypeScript -> lib/)
   bundle/         @luoanb/dsh-bundle         composition layer: dsh.bundle -> cordis.patch.yml
 ```
 
-- A **plugin package** is an ordinary Cordis plugin: `apply(ctx)` mounted by a Loader row. Client-side plugins additionally declare `dsh.client` in `package.json`.
+- A **plugin package** is an ordinary Cordis plugin: TypeScript source under `src/`, built by tsdown to `lib/`, mounted by a Loader row. Client-side plugins additionally declare `dsh.client` in `package.json`.
 - A **bundle package** ships a patch layer (`dsh.bundle.patch`) that inserts the plugin rows; installing the bundle appends it to the profile's `dsh.profile.bundles`.
 - The **profile** (`$DSH_HOME/profiles/<name>`) owns the final composition: bundle layers, then its own `cordis.patch.yml`, then the home patch.
+
+## Toolchain
+
+| Tool | Version | Role |
+|---|---|---|
+| tsdown | 0.22.2 | ESM bundling + `dts` (same bundler DSH uses) |
+| typescript | 6.0.3 | typecheck (`tsc --noEmit`) |
+| vitest | 4.1.11 | tests |
+| @changesets/cli | 3.2.0 | multi-package versioning |
+
+Each package builds with `tsdown` (`fixedExtension: false` so output stays `lib/index.js` + `lib/index.d.ts`).
+
+```sh
+pnpm install
+pnpm build      # pnpm -r build: every package with a build script
+pnpm test
+pnpm typecheck
+```
 
 ## Install into a profile
 

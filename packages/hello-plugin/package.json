@@ -3,9 +3,21 @@
   "version": "0.1.0",
   "description": "Minimal out-of-tree DeepSeek Harness plugin used to verify the bundle pipeline",
   "type": "module",
-  "main": "index.js",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
   "files": [
-    "index.js"
+    "lib"
   ],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit"
+  },
   "license": "MIT"
 }
