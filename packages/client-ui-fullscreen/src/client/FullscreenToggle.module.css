@@ -1,0 +1,10 @@
+/*
+ * Square icon button in the header utilities row: the shipped toolbar buttons
+ * are 28px tall with horizontal text padding, so an icon-only contribution
+ * overrides the inline padding instead of growing wider than its glyph.
+ */
+.button {
+  width: 28px;
+  padding: 0;
+  justify-content: center;
+}

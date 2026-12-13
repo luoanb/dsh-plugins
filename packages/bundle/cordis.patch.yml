@@ -15,3 +15,5 @@
       name: '@luoanb/dsh-client-ui-image-zoom'
     - id: luoanb-client-ui-document-cycle
       name: '@luoanb/dsh-client-ui-document-cycle'
+    - id: luoanb-client-ui-fullscreen
+      name: '@luoanb/dsh-client-ui-fullscreen'

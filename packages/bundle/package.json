@@ -15,7 +15,8 @@
     "@luoanb/dsh-client-ui-settings-loop-rules": "workspace:*",
     "@luoanb/dsh-client-frontend-executor": "workspace:*",
     "@luoanb/dsh-client-ui-image-zoom": "workspace:*",
-    "@luoanb/dsh-client-ui-document-cycle": "workspace:*"
+    "@luoanb/dsh-client-ui-document-cycle": "workspace:*",
+    "@luoanb/dsh-client-ui-fullscreen": "workspace:*"
   },
   "engines": {
     "dsh": ">=0.2.3-alpha.4 <0.3.0"

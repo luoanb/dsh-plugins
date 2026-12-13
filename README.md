@@ -62,6 +62,7 @@ Then boot a surface that owns the profile, for example `dsh --profile plugins-de
 | `client-ui-image-zoom` | client | migrated: provides the optional `imageViewer` service; the harness default lightbox stays the fallback |
 | `client-ui-document-cycle` | client | migrated: provides the optional `documentViewerCycle` policy; the harness keeps the menu fallback |
 | `client-ui-stats` | client | migrated: builds through the upstream preset; not inserted into the bundle (opt-in View) |
+| `client-ui-fullscreen` | client | new: browser-only fullscreen toggle in the Session header utilities |
 
 Each migrated package is its own package; rows are inserted by `packages/bundle/cordis.patch.yml`.
 
