@@ -1,0 +1,15 @@
+flowchart TB
+  ROOT["项目上下文"]
+  ROOT --> GOV["治理区"]
+  ROOT --> FN["功能区"]
+  ROOT --> DEP["废弃区"]
+  subgraph GOVBOX["治理区的目录"]
+    direction TB
+    G1["inputs（GIN）"]
+    G2["principles · rules · skills"]
+    G3["metrics · tools · templates"]
+    G4["contracts · distribution"]
+  end
+  GOV --> GOVBOX
+  FN --> F1["product · iterations · contracts"]
+  FN --> F2["inputs（BIN）· competitive-analysis"]

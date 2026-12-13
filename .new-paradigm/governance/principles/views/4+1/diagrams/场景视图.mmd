@@ -1,0 +1,15 @@
+flowchart TB
+  subgraph P["产品变化"]
+    direction LR
+    P1["诉求"] --> P2["product-development"] --> P3["契约确认（人）"] --> P4["交付与验收"]
+  end
+  subgraph G["治理调整"]
+    direction LR
+    G1["GIN"] --> G2["governance-maintenance"] --> G3["规则批准（人）"] --> G4["随机制发行"]
+  end
+  subgraph C["竞品分析"]
+    direction LR
+    C1["问题"] --> C2["competitive-analysis"] --> C3["分析文档"] --> C4["候选另建 ITR"]
+  end
+  P4 ~~~ G1
+  G4 ~~~ C1

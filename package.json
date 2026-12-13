@@ -4,7 +4,6 @@
   "private": true,
   "type": "module",
   "description": "Out-of-tree DeepSeek Harness plugins, composed into a profile as a bundle",
-  "packageManager": "pnpm@11.28.5",
   "engines": {
     "node": ">=22.0.0"
   },

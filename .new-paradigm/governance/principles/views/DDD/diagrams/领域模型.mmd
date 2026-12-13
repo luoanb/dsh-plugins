@@ -1,0 +1,13 @@
+flowchart TB
+  UL["术语表<br/>统一语言"] --> GC
+  UL --> PC
+  subgraph GC["治理上下文"]
+    G1["GIN 聚合"]
+    G2["规则 · Skill · 指标"]
+  end
+  subgraph PC["产品上下文"]
+    P1["BIN 聚合"]
+    P2["ITR 聚合"]
+    P3["代码契约 聚合"]
+  end
+  GC -- "上游约束（单向）" --> PC

@@ -1,0 +1,9 @@
+flowchart TB
+  ROOT["项目根"]
+  ROOT --> GOV["治理区 .new-paradigm/"]
+  ROOT --> FN["功能区 docs/new-paradigm/"]
+  ROOT --> IMPL["实现 src/ tests/"]
+  GOV --> DIRS["9 个职责目录"]
+  GOV --> MAN["发行清单<br/>asset-manifest.json"]
+  MAN -. "排除 originals/" .-> DIRS
+  FN --> DIRS2["7 个领域目录"]

@@ -1,0 +1,17 @@
+flowchart TB
+  A["人 · AI 模型服务"] --> R["根路由<br/>AGENTS.md"]
+  R --> D["决策流<br/>DFL-001～007"]
+  D --> SK["顶层 Skill 节点<br/>产品开发 · 治理维护 · 竞品分析 · 绘图"]
+  SK --> GOV
+  SK --> FN
+  subgraph GOV["治理区"]
+    G1["rules 内核规则"]
+    G2["skills 领域规则"]
+    G3["metrics · tools"]
+  end
+  subgraph FN["功能区"]
+    F1["产品设计"]
+    F2["产品迭代"]
+    F3["代码契约"]
+  end
+  F3 --> IMPL["实现 src/ tests/"]

@@ -62,3 +62,17 @@ Each becomes its own package and its rows are inserted by `packages/bundle/cordi
 - Bundle: `dsh.bundle.patch` + `engines.dsh` semver range; peer-depend on the `@deepseek-ai/dsh-*` packages the plugins share with the host.
 - Patches reference plugins by package name (`@luoanb/...`), never by relative source path.
 - Keep `workspace:*` for in-repo dependencies; `pnpm pack` rewrites them to versions for distribution.
+
+## Governance (new paradigm)
+
+This project carries the human-agent collaboration mechanism (`.new-paradigm/`), installed through its own installer; the root `AGENTS.md` holds the discovery block. Reinstall, upgrade or remove it from the mechanism repository:
+
+```sh
+cd ../new-paradigm
+node .new-paradigm/governance/tools/project-lifecycle/src/cli.js status  --target /home/lab/workspace/dsh-plugins
+node .new-paradigm/governance/tools/project-lifecycle/src/cli.js upgrade --target /home/lab/workspace/dsh-plugins --dry-run
+```
+
+After installing, run `node .new-paradigm/init.js` once in this project; it installs the mechanism tools' locked dependencies only.
+
+The root `package.json` omits `packageManager` on purpose: the mechanism tools install with their own locked pnpm versions, and a root pin makes pnpm try to switch to a self-managed copy that this host's store cannot satisfy. `.npmrc` therefore disables `manage-package-manager-versions`.
