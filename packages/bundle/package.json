@@ -10,7 +10,8 @@
   ],
   "dependencies": {
     "@luoanb/dsh-hello-plugin": "workspace:*",
-    "@luoanb/dsh-loop-counts": "workspace:*"
+    "@luoanb/dsh-loop-counts": "workspace:*",
+    "@luoanb/dsh-loop-rules": "workspace:*"
   },
   "engines": {
     "dsh": ">=0.2.3-alpha.4 <0.3.0"

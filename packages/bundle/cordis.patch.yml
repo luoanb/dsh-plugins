@@ -5,3 +5,5 @@
       name: '@luoanb/dsh-hello-plugin'
     - id: loop-counts
       name: '@luoanb/dsh-loop-counts'
+    - id: loop-rules
+      name: '@luoanb/dsh-loop-rules'
