@@ -9,3 +9,5 @@
       name: '@luoanb/dsh-loop-rules'
     - id: ui-settings-loop-rules
       name: '@luoanb/dsh-client-ui-settings-loop-rules'
+    - id: luoanb-frontend-executor
+      name: '@luoanb/dsh-client-frontend-executor'
