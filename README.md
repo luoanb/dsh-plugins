@@ -1,5 +1,7 @@
 # dsh-plugins
 
+English | [简体中文](README.zh-CN.md)
+
 Out-of-tree DeepSeek Harness (DSH) plugins, composed into a DSH profile as one **bundle**. Nothing here modifies the harness repository: plugins depend only on published `@deepseek-ai/dsh-*` packages and are installed into a profile with `dsh plugin add`.
 
 ## Layout
