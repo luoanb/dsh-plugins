@@ -11,3 +11,5 @@
       name: '@luoanb/dsh-client-ui-settings-loop-rules'
     - id: luoanb-frontend-executor
       name: '@luoanb/dsh-client-frontend-executor'
+    - id: luoanb-client-ui-image-zoom
+      name: '@luoanb/dsh-client-ui-image-zoom'

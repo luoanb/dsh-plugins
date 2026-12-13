@@ -57,7 +57,7 @@ Then boot a surface that owns the profile, for example `dsh --profile plugins-de
 | `loop-rules` | host | migrated: build, typecheck, 35 tests, row composed |
 | `client-ui-settings-loop-rules` | client | migrated: built through the upstream client preset, boot graph verified |
 | `client-frontend-executor` | client + host | migrated: the harness core now owns the channel protocol and inserts no row; boot graph verified from source |
-| `client-ui-image-zoom` | client | blocked: lives inside core `ui-primitives`; needs a lightbox extension point |
+| `client-ui-image-zoom` | client | migrated: provides the optional `imageViewer` service; the harness default lightbox stays the fallback |
 | `client-ui-document-cycle` | client | blocked: lives inside core `TextPreview`; needs a toolbar action slot |
 | `client-ui-stats` | client | migrated: builds through the upstream preset; not inserted into the bundle (opt-in View) |
 
