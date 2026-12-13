@@ -78,8 +78,8 @@ This project carries the human-agent collaboration mechanism (`.new-paradigm/`),
 
 ```sh
 cd ../new-paradigm
-node .new-paradigm/governance/tools/project-lifecycle/src/cli.js status  --target /home/lab/workspace/dsh-plugins
-node .new-paradigm/governance/tools/project-lifecycle/src/cli.js upgrade --target /home/lab/workspace/dsh-plugins --dry-run
+node .new-paradigm/governance/tools/project-lifecycle/src/cli.js status  --target "$PWD"
+node .new-paradigm/governance/tools/project-lifecycle/src/cli.js upgrade --target "$PWD" --dry-run
 ```
 
 After installing, run `node .new-paradigm/init.js` once in this project; it installs the mechanism tools' locked dependencies only.
@@ -89,3 +89,5 @@ The root `package.json` omits `packageManager` on purpose: the mechanism tools i
 ## Client build contract
 
 Client bundles are closure-factory artifacts for the DSH module loader (`window.__ModuleLoader__.load`), so they build through the upstream preset: `tools/client-build.ts` re-exports `packages/client/tsdown.client.ts` from the harness checkout. `tools/upstream-tsdown.mjs` runs that build with the upstream workspace's tsdown, because this workspace's own tsdown resolution fails the preset with an opaque rolldown error. Set `DSH_UPSTREAM` to point at a different checkout.
+
+Licensed under the [MIT license](LICENSE).

@@ -78,8 +78,8 @@ dsh --profile plugins-dev --dump-config | grep -A3 luoanb
 
 ```sh
 cd ../new-paradigm
-node .new-paradigm/governance/tools/project-lifecycle/src/cli.js status  --target /home/lab/workspace/dsh-plugins
-node .new-paradigm/governance/tools/project-lifecycle/src/cli.js upgrade --target /home/lab/workspace/dsh-plugins --dry-run
+node .new-paradigm/governance/tools/project-lifecycle/src/cli.js status  --target "$PWD"
+node .new-paradigm/governance/tools/project-lifecycle/src/cli.js upgrade --target "$PWD" --dry-run
 ```
 
 安装完成后，在本项目内执行一次 `node .new-paradigm/init.js`；它只安装机制工具锁定版本的依赖。
@@ -89,3 +89,5 @@ node .new-paradigm/governance/tools/project-lifecycle/src/cli.js upgrade --targe
 ## 客户端构建契约
 
 客户端 bundle 是供 DSH 模块加载器（`window.__ModuleLoader__.load`）使用的闭包工厂产物，因此通过上游预设构建：`tools/client-build.ts` 转出 harness 检出中的 `packages/client/tsdown.client.ts`。而 `tools/upstream-tsdown.mjs` 用上游工作区的 tsdown 执行该构建，是因为本工作区自身的 tsdown 解析会让该预设以一个难以定位的 rolldown 错误失败。可用 `DSH_UPSTREAM` 指向其他检出。
+
+本项目以 [MIT 许可证](LICENSE)发布。

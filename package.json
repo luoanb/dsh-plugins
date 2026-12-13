@@ -4,6 +4,11 @@
   "private": true,
   "type": "module",
   "description": "Out-of-tree DeepSeek Harness plugins, composed into a profile as a bundle",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luoanb/dsh-plugins.git"
+  },
   "engines": {
     "node": ">=22.0.0"
   },
