@@ -15,7 +15,8 @@
       "default": "./lib/client.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "dsh": {
     "client": {
@@ -27,14 +28,15 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "4.2.0-alpha.3"
+    "@deepseek-ai/cordis": "~4.2.0"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.2.0-alpha.3"
+    "@deepseek-ai/cordis": "4.2.0"
   },
   "files": [
     "lib",
-    "src"
+    "src",
+    "locale"
   ],
   "license": "MIT"
 }

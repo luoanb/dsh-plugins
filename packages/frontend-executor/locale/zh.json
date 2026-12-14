@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "前端执行器",
+    "description": "让模型把 Mermaid 源码交给当前页面渲染，并把 PNG 作为工具结果返回。"
+  }
+}

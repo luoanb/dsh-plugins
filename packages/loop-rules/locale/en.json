@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Loop rules",
+    "description": "Injects prompt fragments on turn, step, or in-turn tool-call counts, with a trial panel for when a rule fires."
+  }
+}

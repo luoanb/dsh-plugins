@@ -80,8 +80,18 @@ export async function answerRequest(request: PageRenderRequest): Promise<RenderO
 
 /**
  * Install the page-side answerer.
+ *
+ * DSH core owns and forwards this channel (`@deepseek-ai/dsh-api-remotes`
+ * registers `frontend-executor/request` in its forwarded-event allowlist), but
+ * the Client `$on` key face is a closed union of that allowlist and does not
+ * carry this name, so the call is narrowed here to keep this package's own
+ * protocol typed on both sides.
  * @param ctx - Client root context providing the forwarded Remote events.
  */
 export function apply(ctx: Context): void {
-  ctx.remote.$on('frontend-executor/request', async (request: Parameters<typeof answerRequest>[0]) => answerRequest(request))
+  // Keep the call on the service: `$on` reads its own state through `this`, so a
+  // detached reference throws while the answerer is being installed.
+  const listen = (event: string, listener: (request: PageRenderRequest) => Promise<RenderOutcome>): (() => void) =>
+    (ctx.remote.$on as typeof listen)(event, listener)
+  listen('frontend-executor/request', async request => answerRequest(request))
 }

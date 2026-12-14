@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Frontend executor",
+    "description": "Lets the model render Mermaid source on the connected page and receive the PNG as the tool result."
+  }
+}

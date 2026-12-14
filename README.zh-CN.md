@@ -8,7 +8,6 @@
 
 ```
 packages/
-  hello-plugin/   @luoanb/dsh-hello-plugin   最小宿主插件（TypeScript -> lib/）
   bundle/         @luoanb/dsh-bundle         组合层：dsh.bundle -> cordis.patch.yml
 ```
 
@@ -41,7 +40,7 @@ pnpm typecheck
 dsh plugin --profile plugins-dev add ./dsh-plugins/packages/bundle
 ```
 
-Tarball 分发面向已发布的包：`pnpm pack` 会把 `workspace:*` 改写成同级包的版本号，因此只有 `@luoanb/dsh-hello-plugin` 能从 registry（或本地 registry）安装时，`dsh plugin add <bundle>.tgz` 才会成功。上面这种链接检出的方式会沿用 monorepo 自身的 `node_modules`，无需 registry。
+Tarball 分发面向已发布的包：`pnpm pack` 会把 `workspace:*` 改写成同级包的版本号，因此每个同级插件包（例如 `@luoanb/dsh-loop-rules`）都要能从 registry（或本地 registry）安装时，`dsh plugin add <bundle>.tgz` 才会成功。上面这种链接检出的方式会沿用 monorepo 自身的 `node_modules`，无需 registry。
 
 不启动即可校验层配置：
 

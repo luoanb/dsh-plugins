@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Loop counts",
+    "description": "Folds the Session log per Session into turn, step, and tool-call counts that other plugins read synchronously."
+  }
+}

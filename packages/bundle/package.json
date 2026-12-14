@@ -6,10 +6,10 @@
   "main": "index.js",
   "files": [
     "index.js",
-    "cordis.patch.yml"
+    "cordis.patch.yml",
+    "locale"
   ],
   "dependencies": {
-    "@luoanb/dsh-hello-plugin": "workspace:*",
     "@luoanb/dsh-loop-counts": "workspace:*",
     "@luoanb/dsh-loop-rules": "workspace:*",
     "@luoanb/dsh-client-ui-settings-loop-rules": "workspace:*",
@@ -19,12 +19,18 @@
     "@luoanb/dsh-client-ui-fullscreen": "workspace:*"
   },
   "engines": {
-    "dsh": ">=0.2.3-alpha.4 <0.3.0"
+    "dsh": ">=0.3.0-rc.1 <0.4.0"
   },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
   },
-  "license": "MIT"
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  }
 }

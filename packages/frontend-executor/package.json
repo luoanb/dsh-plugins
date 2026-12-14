@@ -19,7 +19,8 @@
       "default": "./lib/types/types.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "dsh": {
     "client": {
@@ -34,29 +35,30 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "0.2.3-alpha.4"
+    "@deepseek-ai/dsh-brand": "0.3.0-rc.1"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "4.2.0-alpha.3",
-    "@deepseek-ai/dsh-error": "0.2.3-alpha.4",
-    "@deepseek-ai/dsh-scope": "0.2.3-alpha.4",
-    "@deepseek-ai/dsh-tools": "0.2.3-alpha.4"
+    "@deepseek-ai/cordis": "~4.2.0",
+    "@deepseek-ai/dsh-error": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-scope": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.1"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.2.0-alpha.3",
-    "@deepseek-ai/dsh-agent": "0.2.3-alpha.4",
-    "@deepseek-ai/dsh-api-remotes": "0.2.3-alpha.4",
-    "@deepseek-ai/dsh-attachment": "0.2.3-alpha.4",
-    "@deepseek-ai/dsh-error": "0.2.3-alpha.4",
-    "@deepseek-ai/dsh-llm": "0.2.3-alpha.4",
-    "@deepseek-ai/dsh-scope": "0.2.3-alpha.4",
-    "@deepseek-ai/dsh-tools": "0.2.3-alpha.4",
-    "@deepseek-ai/dsh-util-crypto": "0.2.3-alpha.4",
+    "@deepseek-ai/cordis": "4.2.0",
+    "@deepseek-ai/dsh-agent": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-api-remotes": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-attachment": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-error": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-scope": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-util-crypto": "0.3.0-rc.1",
     "mermaid": "11.17.2"
   },
   "files": [
     "lib",
-    "src"
+    "src",
+    "locale"
   ],
   "license": "MIT"
 }

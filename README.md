@@ -8,7 +8,6 @@ Out-of-tree DeepSeek Harness (DSH) plugins, composed into a DSH profile as one *
 
 ```
 packages/
-  hello-plugin/   @luoanb/dsh-hello-plugin   minimal host plugin (TypeScript -> lib/)
   bundle/         @luoanb/dsh-bundle         composition layer: dsh.bundle -> cordis.patch.yml
 ```
 
@@ -41,7 +40,7 @@ pnpm typecheck
 dsh plugin --profile plugins-dev add ./dsh-plugins/packages/bundle
 ```
 
-Tarball distribution is for published packages: `pnpm pack` rewrites `workspace:*` to the sibling package's version, so `@luoanb/dsh-hello-plugin` must be installable from a registry (or a local registry) before `dsh plugin add <bundle>.tgz` succeeds. Linking the checkout above keeps the monorepo's own `node_modules` and needs no registry.
+Tarball distribution is for published packages: `pnpm pack` rewrites `workspace:*` to the sibling package's version, so each sibling plugin package (for example `@luoanb/dsh-loop-rules`) must be installable from a registry (or a local registry) before `dsh plugin add <bundle>.tgz` succeeds. Linking the checkout above keeps the monorepo's own `node_modules` and needs no registry.
 
 Verify the layer without booting:
 

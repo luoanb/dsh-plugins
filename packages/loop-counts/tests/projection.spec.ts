@@ -14,12 +14,17 @@ import { brandString } from '@deepseek-ai/dsh-brand'
 import { createToolResultMessage, createUserMessage, type ToolCallId } from '@deepseek-ai/dsh-llm'
 import { SessionSeq, type Session, type SessionEvent, type SessionId } from '@deepseek-ai/dsh-session'
 import SessionStore from '@deepseek-ai/dsh-session-store'
-import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import LoopCountsPlugin from '@luoanb/dsh-loop-counts'
-import { loopCountsProjectionDefinition } from '@luoanb/dsh-loop-counts/src/projection.ts'
+import { loopCountsProjectionDefinition } from '../src/projection.ts'
 import type { LoopCounts } from '@luoanb/dsh-loop-counts'
-import { createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
+import {
+  checkpointRowsOf,
+  createLiveSession,
+  MemorySessionDataService,
+  restoreCheckpoint,
+  type DecodedSessionLog,
+} from '@deepseek-ai/dsh-agent-loop-testkit'
 
 const ZERO: LoopCounts = {
   turnStarts: 0, productiveTurns: 0, steps: 0, toolCalls: 0, toolResults: 0, toolCallsInTurn: 0,
@@ -28,10 +33,20 @@ const ZERO: LoopCounts = {
 async function harness(withPlugin: boolean): Promise<{ ctx: Context; session: Session }> {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
-  await ctx.plugin(PersistedSessionDataService)
+  await ctx.plugin(MemorySessionDataService)
   await ctx.plugin(SessionProjectionRegistry)
   if (withPlugin) await ctx.plugin(LoopCountsPlugin)
   return { ctx, session: await createLiveSession(ctx, { id: brandString<SessionId>('counted') }) }
+}
+
+/** Decode the live Session's log in the shape a checkpoint replay reads. */
+function logOf(session: Session): DecodedSessionLog {
+  return {
+    header: session.header,
+    events: session.snapshotEvents(),
+    inheritedEventCount: session.inheritedEventCount,
+    eventState: 'shared-frozen',
+  }
 }
 
 /** Append one answered tool call inside the open step. */
@@ -148,15 +163,12 @@ describe('loopCounts projection unit (registry drive)', () => {
     session.append('turn/start', { turn: 1 })
     session.append('step/start', { turn: 1, step: 1 })
     appendToolCall(session, 1, 1, 'call-1')
-    const cut = session.seq
-    const rows = structuredClone(ctx.sessionProjections.checkpoint(session))
+    // Stored rows are encoded by Session data, so a checkpoint is taken from its state cells.
+    const rows = structuredClone(checkpointRowsOf(ctx, session))
     session.append('step/start', { turn: 1, step: 2 })
     session.append('turn/end', { turn: 1, reason: { kind: 'completed' } })
 
-    const suffix = session.snapshotEvents(cut)
-    const restored = ctx.sessionProjections.restore(
-      rows, suffix, cut, session.header, session.inheritedEventCount,
-    )
+    const restored = restoreCheckpoint(ctx, rows, logOf(session))
     expect(restored.checkpoint.loopCounts?.ver).toBe(loopCountsProjectionDefinition.stateVersion)
     expect(restored.checkpoint.loopCounts?.val).toEqual({
       turnStarts: 1, productiveTurns: 1, steps: 2, toolCalls: 1, toolResults: 1, toolCallsInTurn: 1, lastProductiveTurn: 1,

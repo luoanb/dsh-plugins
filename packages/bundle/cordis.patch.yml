@@ -1,8 +1,6 @@
 # The luoanb bundle layer: inserted after the profile's shipped bundles.
 # Rows reference installed packages by name so Node resolution finds them.
 - insert:
-    - id: luoanb-hello
-      name: '@luoanb/dsh-hello-plugin'
     - id: loop-counts
       name: '@luoanb/dsh-loop-counts'
     - id: loop-rules
