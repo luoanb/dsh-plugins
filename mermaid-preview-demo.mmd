@@ -1,0 +1,5 @@
+flowchart TD
+  A[Open .mmd in the file panel] --> B{Preview route}
+  B -->|mermaid-preview/diagram| C[Render with Mermaid]
+  C --> D[Self-contained SVG]
+  B -.->|viewer menu| E[Builtin text viewer]

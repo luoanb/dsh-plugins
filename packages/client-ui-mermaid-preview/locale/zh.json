@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Mermaid 预览",
+    "description": "在工作区文件面板中绘制 Mermaid 图：独立的 .mmd/.mermaid 源码文件，以及 Markdown 文档内的 ```mermaid 围栏。"
+  }
+}

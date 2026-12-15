@@ -1,9 +1,11 @@
 packages:
   - packages/*
 
-# koffi ships prebuilt binaries; its install script only fetches them.
-onlyBuiltDependencies:
-  - koffi
+# Both install scripts only fetch or verify prebuilt binaries; neither compiles
+# from source, so approving them is safe and keeps `pnpm install` exit-clean.
+allowBuilds:
+  esbuild: true
+  koffi: true
 
 # The upstream client bundle preset targets rolldown 1.1.1 (the version the
 # harness workspace resolves); 1.1.8 fails it with an opaque binding error.

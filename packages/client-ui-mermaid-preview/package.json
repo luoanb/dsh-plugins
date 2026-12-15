@@ -1,0 +1,66 @@
+{
+  "name": "@luoanb/dsh-client-ui-mermaid-preview",
+  "version": "0.1.0",
+  "description": "Mermaid document previews for the workspace file panel: standalone .mmd/.mermaid sources and mermaid fences inside Markdown",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "dsh": {
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-documentpreview",
+        "@deepseek-ai/dsh-client-locale"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node ../../tools/upstream-tsdown.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.2.0"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "~3.20.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.2.0",
+    "@deepseek-ai/dsh-api-gateway": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-api-remotes": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-api-workspace-files": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-locale": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-resources": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-plugin-manager": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-renderer": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-session": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-sidebar-documentpreview": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-sidebar-right": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-slots": "0.3.0-rc.1",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "mermaid": "12.4.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "files": [
+    "lib",
+    "src",
+    "locale"
+  ],
+  "license": "MIT"
+}

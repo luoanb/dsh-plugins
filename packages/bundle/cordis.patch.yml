@@ -15,3 +15,5 @@
       name: '@luoanb/dsh-client-ui-document-cycle'
     - id: luoanb-client-ui-fullscreen
       name: '@luoanb/dsh-client-ui-fullscreen'
+    - id: luoanb-client-ui-mermaid-preview
+      name: '@luoanb/dsh-client-ui-mermaid-preview'

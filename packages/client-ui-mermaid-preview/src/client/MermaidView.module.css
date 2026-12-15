@@ -1,0 +1,133 @@
+/* Diagram surface inside a preview body. */
+
+.diagram {
+  display: flex;
+  justify-content: center;
+  padding: 16px 0;
+  overflow: auto;
+}
+
+.diagram > svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Interaction stage: same wheel/drag model as the image lightbox. */
+.viewport {
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  outline: none;
+}
+
+.viewport:focus-visible {
+  outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+  outline-offset: 2px;
+}
+
+.viewportDocument {
+  height: 100%;
+  min-height: 320px;
+}
+
+.viewportInline {
+  height: clamp(220px, 40vh, 560px);
+  margin: 12px 0;
+  border-radius: var(--dsw-radius-lg);
+}
+
+/* Center-relative offset is written by the component on every gesture; size comes from the SVG. */
+.canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) translate(var(--mermaid-x, 0px), var(--mermaid-y, 0px));
+  transform-origin: center;
+  cursor: grab;
+}
+
+.canvas:active {
+  cursor: grabbing;
+}
+
+/* The SVG is laid out at intrinsic × zoom, so the browser rasterizes it at the displayed size. */
+.canvas > svg {
+  display: block;
+  width: var(--mermaid-w, 0px) !important;
+  height: var(--mermaid-h, 0px) !important;
+  max-width: none !important;
+}
+
+.toolbar {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--dsw-specific-input-major);
+  box-shadow: var(--dsw-elevation-prominent);
+  transform: translateX(-50%);
+}
+
+.tool {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dsw-alias-label-primary);
+  font-size: 13px;
+  line-height: 16px;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .tool:hover { background: var(--dsw-alias-bg-mask-1); }
+}
+
+.tool:focus-visible {
+  outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+  outline-offset: 2px;
+}
+
+.scale {
+  min-width: 56px;
+  font-variant-numeric: tabular-nums;
+}
+
+.loading {
+  padding: 16px 0;
+  color: var(--dsw-text-secondary, inherit);
+  font-size: 0.9em;
+  opacity: 0.7;
+}
+
+.failure {
+  padding: 12px 0;
+}
+
+.failureLine {
+  margin: 0 0 8px;
+  color: var(--dsw-status-danger, #c0392b);
+  font-size: 0.9em;
+  word-break: break-word;
+}
+
+.source {
+  margin: 0;
+  padding: 10px 12px;
+  overflow: auto;
+  border-radius: 6px;
+  background: var(--dsw-surface-raised, rgb(0 0 0 / 4%));
+  font-family: var(--dsw-font-mono, ui-monospace, monospace);
+  font-size: 0.85em;
+  white-space: pre;
+}

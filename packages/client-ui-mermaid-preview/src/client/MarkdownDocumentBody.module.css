@@ -1,0 +1,18 @@
+/* Markdown body frame; the shared renderer owns the document typography. */
+
+.document {
+  padding: 0 20px 24px;
+  overflow: auto;
+}
+
+.frontmatter {
+  margin: 12px 0;
+  padding: 10px 12px;
+  overflow: auto;
+  border-left: 2px solid var(--dsw-border-subtle, rgb(0 0 0 / 12%));
+  border-radius: 4px;
+  background: var(--dsw-surface-raised, rgb(0 0 0 / 4%));
+  font-family: var(--dsw-font-mono, ui-monospace, monospace);
+  font-size: 0.85em;
+  white-space: pre-wrap;
+}

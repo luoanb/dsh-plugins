@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Mermaid preview",
+    "description": "Draws Mermaid diagrams in the workspace file panel: standalone .mmd/.mermaid sources and ```mermaid fences inside Markdown documents."
+  }
+}
