@@ -6,6 +6,7 @@
  * @module @luoanb/dsh-client-ui-mermaid-preview/src/client/mermaid
  */
 
+import { mermaidConfiguration } from '@luoanb/dsh-mermaid-shared'
 import type { DiagramSettings } from '../config.ts'
 import { readDshThemeTokens, resolveDiagramTheme } from './theme.ts'
 
@@ -66,42 +67,6 @@ function uniqueId(): string {
 }
 
 /**
- * Build the Mermaid site configuration for one settings snapshot.
- * @param settings - the diagram settings in force.
- * @returns the configuration passed to `initialize`, keyed for change detection.
- */
-function mermaidConfiguration(settings: DiagramSettings): Record<string, unknown> {
-  const resolved = resolveDiagramTheme(settings, readDshThemeTokens())
-  const configuration: Record<string, unknown> = {
-    startOnLoad: false,
-    securityLevel: 'strict',
-    theme: resolved.theme,
-    darkMode: resolved.darkMode,
-    fontFamily: 'inherit',
-    fontSize: settings.fontSize,
-    // HTML labels inside foreignObject are the standard Mermaid renderer
-    // behaviour (GitHub, Mermaid Live, editors). The preview injects the SVG
-    // into the page DOM rather than rasterizing strict XML, and
-    // `securityLevel: 'strict'` sanitizes label markup with DOMPurify.
-    htmlLabels: true,
-    layout: settings.layout,
-    look: settings.look,
-    flowchart: {
-      // The preview sizes the rendered SVG itself from its viewBox.
-      useMaxWidth: false,
-      nodeSpacing: settings.nodeSpacing,
-      rankSpacing: settings.rankSpacing,
-      padding: settings.padding,
-      curve: settings.curve,
-      wrappingWidth: settings.wrappingWidth,
-    },
-    sequence: { useMaxWidth: false },
-  }
-  if (resolved.themeVariables !== undefined) configuration.themeVariables = resolved.themeVariables
-  return configuration
-}
-
-/**
  * Render one Mermaid source into self-contained SVG.
  * @param source - the diagram source.
  * @param settings - the settings in force for this render.
@@ -112,7 +77,12 @@ export async function renderMermaid(source: string, settings: DiagramSettings): 
   const text = source.trim()
   if (text.length === 0) throw new MermaidRenderError('the diagram source is empty')
   const api = await loadMermaid()
-  const configuration = mermaidConfiguration(settings)
+  const resolved = resolveDiagramTheme(settings, readDshThemeTokens())
+  // HTML labels inside foreignObject are the standard Mermaid renderer
+  // behaviour (GitHub, Mermaid Live, editors). The preview injects the SVG
+  // into the page DOM rather than rasterizing strict XML, and
+  // `securityLevel: 'strict'` sanitizes label markup with DOMPurify.
+  const configuration = mermaidConfiguration(settings, resolved, { htmlLabels: true })
   const configurationKey = JSON.stringify(configuration)
   return enqueue(async () => {
     try {

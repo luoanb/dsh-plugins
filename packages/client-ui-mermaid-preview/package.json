@@ -35,7 +35,8 @@
     "@deepseek-ai/cordis": "~4.2.0"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "~3.20.0"
+    "@deepseek-ai/schemastery": "~3.20.0",
+    "@luoanb/dsh-mermaid-shared": "workspace:*"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "4.2.0",

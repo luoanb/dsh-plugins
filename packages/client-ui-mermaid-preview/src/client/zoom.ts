@@ -4,11 +4,10 @@
  * interaction model: fit-to-stage, cursor-anchored zoom, clamped panning.
  */
 
-/** A size in CSS pixels. */
-export interface ImageSize {
-  readonly width: number
-  readonly height: number
-}
+import type { ImageSize } from '@luoanb/dsh-mermaid-shared'
+
+export type { ImageSize } from '@luoanb/dsh-mermaid-shared'
+export { parseSvgSize } from '@luoanb/dsh-mermaid-shared'
 
 /** Scale and center-relative offset of a stage content. */
 export interface ImageView {
@@ -125,28 +124,4 @@ export function panBy(
   stage: ImageSize,
 ): ImageView {
   return clampView({ zoom: view.zoom, x: view.x + delta.x, y: view.y + delta.y }, fit, intrinsic, stage)
-}
-
-/**
- * Read the intrinsic size of a rendered SVG document from its viewBox, or its
- * numeric width/height attributes.
- * @param svg - self-contained SVG document text.
- * @returns the document size, or undefined when it declares no positive size.
- */
-export function parseSvgSize(svg: string): ImageSize | undefined {
-  const open = /<svg\b[^>]*>/iu.exec(svg)?.[0]
-  if (open === undefined) return undefined
-  const viewBox = /\bviewBox\s*=\s*["']([^"']+)["']/iu.exec(open)?.[1]
-  if (viewBox !== undefined) {
-    const parts = viewBox.trim().split(/[\s,]+/u).map(Number)
-    const width = parts[2]
-    const height = parts[3]
-    if (parts.length === 4 && width !== undefined && height !== undefined && width > 0 && height > 0) {
-      return { width, height }
-    }
-  }
-  const width = Number(/\bwidth\s*=\s*["']([\d.]+)(?:px)?["']/iu.exec(open)?.[1])
-  const height = Number(/\bheight\s*=\s*["']([\d.]+)(?:px)?["']/iu.exec(open)?.[1])
-  if (Number.isFinite(width) && Number.isFinite(height) && width > 0 && height > 0) return { width, height }
-  return undefined
 }

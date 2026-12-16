@@ -6,30 +6,10 @@
  * @module @luoanb/dsh-client-frontend-executor/src/client/raster
  */
 
+import { parseSvgSize } from '@luoanb/dsh-mermaid-shared'
 import { MAX_EDGE_PX } from '../constants.ts'
 
-/**
- * Parse the SVG viewport a renderer produced.
- * @param svg - rendered SVG text.
- * @returns the declared size, or undefined when no positive viewport exists.
- */
-export function parseSvgSize(svg: string): { width: number; height: number } | undefined {
-  const viewBox = /viewBox\s*=\s*["']\s*(-?[\d.]+)[\s,]+(-?[\d.]+)[\s,]+(-?[\d.]+)[\s,]+(-?[\d.]+)\s*["']/u.exec(svg)
-  if (viewBox !== null) {
-    const width = Number(viewBox[3])
-    const height = Number(viewBox[4])
-    if (Number.isFinite(width) && Number.isFinite(height) && width > 0 && height > 0) return { width, height }
-  }
-  const width = /\swidth\s*=\s*["']([\d.]+)(?:px)?["']/u.exec(svg)
-  const height = /\sheight\s*=\s*["']([\d.]+)(?:px)?["']/u.exec(svg)
-  if (width === null || height === null) return undefined
-  const parsedWidth = Number(width[1])
-  const parsedHeight = Number(height[1])
-  if (!Number.isFinite(parsedWidth) || !Number.isFinite(parsedHeight) || parsedWidth <= 0 || parsedHeight <= 0) {
-    return undefined
-  }
-  return { width: parsedWidth, height: parsedHeight }
-}
+export { parseSvgSize }
 
 /** Failure raised when a document cannot be rasterized. */
 export class RasterError extends Error {

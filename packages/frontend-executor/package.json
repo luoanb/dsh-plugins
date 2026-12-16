@@ -35,7 +35,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "0.3.0-rc.1"
+    "@deepseek-ai/dsh-brand": "0.3.0-rc.1",
+    "@luoanb/dsh-mermaid-shared": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "~4.2.0",
@@ -53,7 +54,7 @@
     "@deepseek-ai/dsh-scope": "0.3.0-rc.1",
     "@deepseek-ai/dsh-tools": "0.3.0-rc.1",
     "@deepseek-ai/dsh-util-crypto": "0.3.0-rc.1",
-    "mermaid": "11.17.2"
+    "mermaid": "12.4.1"
   },
   "files": [
     "lib",

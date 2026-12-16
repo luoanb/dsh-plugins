@@ -1,0 +1,24 @@
+{
+  "name": "@luoanb/dsh-mermaid-shared",
+  "version": "0.1.0",
+  "description": "Diagram settings and Mermaid site configuration shared by the browser preview and the frontend executor",
+  "type": "module",
+  "main": "lib/types/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/types/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit"
+  },
+  "files": [
+    "lib",
+    "src"
+  ],
+  "license": "MIT"
+}

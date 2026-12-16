@@ -209,6 +209,10 @@ export function MermaidView({ source, labels, variant = 'inline' }: {
     pinch.current = null
   }
   const onDoubleClick = (event: ReactMouseEvent<HTMLDivElement>): void => {
+    // Two quick presses on a toolbar control, such as stepping − twice, also
+    // dispatch a double click that bubbles here. Controls own those clicks;
+    // only the diagram itself toggles between fit and 200%.
+    if (event.target instanceof Element && event.target.closest('[role="toolbar"]') !== null) return
     event.preventDefault()
     const target = view.zoom >= DOUBLE_CLICK_ZOOM - 0.001 ? fit : Math.min(DOUBLE_CLICK_ZOOM, maximumZoom(fit))
     setView(zoomAround(view, target, stagePoint(event.clientX, event.clientY), fit, intrinsicRef.current, stageSize()))

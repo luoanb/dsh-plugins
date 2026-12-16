@@ -9,7 +9,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-`app_render` turns mermaid source into a conversation image. The Host validates it, forwards one Agent-scoped render request to the page the user has open, commits the returned PNG as an attachment, and copies it to `.dsh/figures/` in the Session workspace, naming that relative path so a reply can show the diagram with ordinary Markdown. The page renders with its pinned mermaid build under `securityLevel: 'strict'`, then rasterizes the SVG through the browser's own image and canvas pipeline, so fonts and layout come from the user's machine. Without a connected page the tool fails immediately instead of hanging.
+`app_render` turns mermaid source into a conversation image. The Host validates it, forwards one Agent-scoped render request to the page the user has open, commits the returned PNG as an attachment, and copies it to `.dsh/figures/` in the Session workspace, naming that relative path so a reply can show the diagram with ordinary Markdown. The page renders with the same Mermaid version and diagram defaults as the document preview (`@luoanb/dsh-mermaid-shared`, ELK layout by default) under `securityLevel: 'strict'`, with HTML labels off so the SVG rasterizes as strict XML, then rasterizes it through the browser's own image and canvas pipeline, so fonts and layout come from the user's machine. Without a connected page the tool fails immediately instead of hanging.
 
 ## Table of Contents
 

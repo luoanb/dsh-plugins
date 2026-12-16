@@ -1,11 +1,12 @@
 /**
  * Page-side mermaid renderer: loads the pinned library once, renders one
- * source under `securityLevel: 'strict'`, and returns self-contained SVG plus
- * its viewport size. Rendering is serialized because mermaid identifies its
- * temporary DOM node by caller-supplied id.
+ * source with the diagram settings shared with the document preview, and
+ * returns self-contained SVG plus its viewport size. Rendering is serialized
+ * because mermaid identifies its temporary DOM node by caller-supplied id.
  * @module @luoanb/dsh-client-frontend-executor/src/client/mermaid
  */
 
+import { DEFAULT_DIAGRAM_SETTINGS, mermaidConfiguration } from '@luoanb/dsh-mermaid-shared'
 import { randomUUID } from '@deepseek-ai/dsh-util-crypto'
 import type { MermaidProgram } from '../types.ts'
 import { parseSvgSize } from './raster.ts'
@@ -39,19 +40,18 @@ interface MermaidApi {
 
 let loaded: Promise<MermaidApi> | undefined
 let serial: Promise<unknown> = Promise.resolve()
-let theme: string | undefined
+let appliedConfiguration: string | undefined
 
 /**
- * Load and initialize mermaid once. The module stays a dynamic import so a
- * session that never renders does not download the chunk.
- * @returns the initialized mermaid API.
+ * Load mermaid once. The module stays a dynamic import so a session that never
+ * renders does not download the chunk. The prebuilt ESM entry is used for the
+ * same reason as in the preview: bundling the bare package entry trips the
+ * upstream bundler's CommonJS interop and breaks `d3-dsv` at import time.
+ * @returns the mermaid API.
  */
 async function loadMermaid(): Promise<MermaidApi> {
   if (loaded === undefined) {
-    loaded = import('mermaid').then((module) => {
-      const api = module.default as unknown as MermaidApi
-      return api
-    })
+    loaded = import('mermaid/dist/mermaid.esm.min.mjs').then(module => module.default as unknown as MermaidApi)
   }
   return loaded
 }
@@ -80,17 +80,18 @@ export async function renderMermaid(program: MermaidProgram): Promise<MermaidOut
   const api = await loadMermaid()
   return enqueue(async () => {
     try {
-      if (theme !== requestedTheme) {
-        api.initialize({
-          startOnLoad: false,
-          securityLevel: 'strict',
-          theme: requestedTheme,
-          fontFamily: 'inherit',
-          // Top-level only: `flowchart.htmlLabels` keeps emitting foreignObject,
-          // whose HTML cannot decode as strict XML and taints the canvas.
-          htmlLabels: false,
-        })
-        theme = requestedTheme
+      // Same layout, font and spacing defaults as the preview. HTML labels stay
+      // off because this SVG is rasterized: foreignObject HTML cannot decode as
+      // strict XML and would taint the canvas.
+      const configuration = mermaidConfiguration(
+        DEFAULT_DIAGRAM_SETTINGS,
+        { theme: requestedTheme, darkMode: requestedTheme === 'dark' },
+        { htmlLabels: false },
+      )
+      const configurationKey = JSON.stringify(configuration)
+      if (appliedConfiguration !== configurationKey) {
+        api.initialize(configuration)
+        appliedConfiguration = configurationKey
       }
       const id = `dsh-mermaid-${randomUUID()}`
       const { svg } = await api.render(id, source)

@@ -18,7 +18,7 @@ export type Config = MermaidPreviewConfig
 /** Validated settings schema; the Loader validates and projects every field to the browser. */
 export const Config: z<Partial<DiagramSettings>, MermaidPreviewConfig> = z.object({
   theme: z.union([...DIAGRAM_THEME_MODES] as const).default('auto').volatile(),
-  layout: z.union([...DIAGRAM_LAYOUTS] as const).default('dagre').volatile(),
+  layout: z.union([...DIAGRAM_LAYOUTS] as const).default('elk').volatile(),
   look: z.union([...DIAGRAM_LOOKS] as const).default('classic').volatile(),
   fontSize: z.number().min(10).max(48).default(16).volatile(),
   nodeSpacing: z.number().min(10).max(200).default(50).volatile(),

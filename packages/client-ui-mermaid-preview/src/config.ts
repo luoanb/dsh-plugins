@@ -5,64 +5,24 @@
  */
 
 import type { Volatile } from '@deepseek-ai/cordis'
+import type { DiagramSettings } from '@luoanb/dsh-mermaid-shared'
 
-/** Diagram themes the plugin accepts; `auto` follows the DSH palette. */
-export const DIAGRAM_THEME_MODES = ['auto', 'default', 'neutral', 'dark', 'forest'] as const
-export type DiagramThemeMode = (typeof DIAGRAM_THEME_MODES)[number]
-
-/** Layout engines accepted by the plugin; `elk*` need the ELK layout loaders. */
-export const DIAGRAM_LAYOUTS = [
-  'dagre', 'elk', 'elk.stress', 'elk.force', 'elk.mrtree', 'elk.sporeOverlap', 'cose-bilkent', 'swimlane',
-] as const
-export type DiagramLayout = (typeof DIAGRAM_LAYOUTS)[number]
-
-/** Diagram styles Mermaid 11 understands. */
-export const DIAGRAM_LOOKS = ['classic', 'handDrawn'] as const
-export type DiagramLook = (typeof DIAGRAM_LOOKS)[number]
-
-/** Flowchart edge curves accepted by the plugin. */
-export const DIAGRAM_CURVES = [
-  'basis', 'linear', 'step', 'stepBefore', 'stepAfter', 'natural', 'cardinal', 'monotoneX', 'monotoneY',
-] as const
-export type DiagramCurve = (typeof DIAGRAM_CURVES)[number]
-
-/** One resolved set of diagram rendering settings. */
-export interface DiagramSettings {
-  readonly theme: DiagramThemeMode
-  readonly layout: DiagramLayout
-  readonly look: DiagramLook
-  readonly fontSize: number
-  readonly nodeSpacing: number
-  readonly rankSpacing: number
-  readonly padding: number
-  readonly curve: DiagramCurve
-  readonly wrappingWidth: number
-}
-
-/** Settings in force before any Host configuration arrives. */
-export const DEFAULT_DIAGRAM_SETTINGS: DiagramSettings = Object.freeze({
-  theme: 'auto',
-  layout: 'dagre',
-  look: 'classic',
-  fontSize: 16,
-  nodeSpacing: 50,
-  rankSpacing: 50,
-  padding: 15,
-  curve: 'basis',
-  wrappingWidth: 200,
-})
+export {
+  DEFAULT_DIAGRAM_SETTINGS, DIAGRAM_CURVES, DIAGRAM_LAYOUTS, DIAGRAM_LOOKS, DIAGRAM_THEME_MODES,
+  type DiagramCurve, type DiagramLayout, type DiagramLook, type DiagramSettings, type DiagramThemeMode,
+} from '@luoanb/dsh-mermaid-shared'
 
 /** Host-synced plugin configuration; every field is a volatile ref on the Host side. */
 export interface MermaidPreviewConfig {
-  readonly theme: Volatile<DiagramThemeMode>
-  readonly layout: Volatile<DiagramLayout>
-  readonly look: Volatile<DiagramLook>
-  readonly fontSize: Volatile<number>
-  readonly nodeSpacing: Volatile<number>
-  readonly rankSpacing: Volatile<number>
-  readonly padding: Volatile<number>
-  readonly curve: Volatile<DiagramCurve>
-  readonly wrappingWidth: Volatile<number>
+  readonly theme: Volatile<DiagramSettings['theme']>
+  readonly layout: Volatile<DiagramSettings['layout']>
+  readonly look: Volatile<DiagramSettings['look']>
+  readonly fontSize: Volatile<DiagramSettings['fontSize']>
+  readonly nodeSpacing: Volatile<DiagramSettings['nodeSpacing']>
+  readonly rankSpacing: Volatile<DiagramSettings['rankSpacing']>
+  readonly padding: Volatile<DiagramSettings['padding']>
+  readonly curve: Volatile<DiagramSettings['curve']>
+  readonly wrappingWidth: Volatile<DiagramSettings['wrappingWidth']>
 }
 
 /** One synced field a browser activation receives: read the value and observe updates. */
