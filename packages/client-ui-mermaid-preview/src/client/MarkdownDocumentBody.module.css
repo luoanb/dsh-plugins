@@ -1,8 +1,84 @@
 /* Markdown body frame; the shared renderer owns the document typography. */
 
 .document {
+  min-width: 0;
   padding: 0 20px 24px;
   overflow: auto;
+  font-family: var(--dsw-font, inherit);
+  /* The preview's text body sets pre-wrap for plain-text renderers. Markdown
+     blocks already carry their own newlines between elements; inheriting that
+     white-space turns each newline into a blank line box and doubles gaps. */
+  white-space: normal;
+}
+
+/* The shared Markdown body preset is tuned for article-length reading. A file
+   preview scans faster with a tighter vertical rhythm: each selector is scoped
+   to this document and outweighs the preset's single-class rules. */
+.document[data-document-markdown] > div {
+  --dsl-markdown-image-half-gap: 5px;
+  --dsl-markdown-paragraph-gap: 10px;
+}
+
+.document[data-document-markdown] :where(p) {
+  margin: 10px 0;
+}
+
+.document[data-document-markdown] :where(h1, h2, h3) {
+  margin: 20px 0 10px;
+}
+
+.document[data-document-markdown] h1 {
+  margin-top: 28px;
+}
+
+.document[data-document-markdown] h2 {
+  margin-top: 24px;
+}
+
+/* The shared sheet removes the leading block's top margin; keep some air
+   above a document that opens with an H1. */
+.document[data-document-markdown] > div > h1:first-child {
+  margin-top: 28px !important;
+}
+
+.document[data-document-markdown] > div > h2:first-child {
+  margin-top: 24px !important;
+}
+
+.document[data-document-markdown] :where(h4, h5, h6) {
+  margin: 10px 0;
+}
+
+.document[data-document-markdown] :where(ul, ol) {
+  margin: 10px 0;
+}
+
+.document[data-document-markdown] li:not(:first-child) {
+  margin-top: 4px;
+}
+
+.document[data-document-markdown] li > p {
+  margin: 6px 0;
+}
+
+.document[data-document-markdown] blockquote {
+  margin: 10px 0 0;
+}
+
+.document[data-document-markdown] pre {
+  margin: 10px 0;
+}
+
+.document[data-document-markdown] hr {
+  margin: 20px 0;
+}
+
+/* Fenced blocks are laid out by the shared renderer's seat wrapper; match
+   their outer rhythm to the narrowed paragraph spacing. */
+.document[data-document-markdown] > div > :global(.md-code-block),
+.document[data-document-markdown] > div > div:has(> :global(.md-code-block)),
+.document[data-document-markdown] > div > div:has(> [data-mermaid-diagram]) {
+  margin-block: 10px;
 }
 
 .frontmatter {
