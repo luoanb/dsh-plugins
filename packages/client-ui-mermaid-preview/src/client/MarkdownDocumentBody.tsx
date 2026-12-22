@@ -53,6 +53,8 @@ export function MarkdownDocumentBody({
       zoomOut: t('zoom.out'),
       fit: t('zoom.fit'),
       viewport: t('diagram.viewport'),
+      fullscreen: t('diagram.fullscreen'),
+      close: t('diagram.close'),
     }),
     [t],
   )

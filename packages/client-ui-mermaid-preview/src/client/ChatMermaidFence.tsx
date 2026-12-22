@@ -30,6 +30,8 @@ export function ChatMermaidFence({ code, streaming, children, t }: ChatMermaidFe
     zoomOut: t('zoom.out'),
     fit: t('zoom.fit'),
     viewport: t('diagram.viewport'),
+    fullscreen: t('diagram.fullscreen'),
+    close: t('diagram.close'),
   }
   return <MermaidView source={code} labels={labels} variant="inline" />
 }

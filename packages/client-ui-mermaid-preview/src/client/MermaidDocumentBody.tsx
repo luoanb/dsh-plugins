@@ -28,6 +28,8 @@ export function MermaidDocumentBody({ content, t }: MermaidDocumentBodyProps): R
           zoomOut: t('zoom.out'),
           fit: t('zoom.fit'),
           viewport: t('diagram.viewport'),
+          fullscreen: t('diagram.fullscreen'),
+          close: t('diagram.close'),
         }}
       />
     </div>

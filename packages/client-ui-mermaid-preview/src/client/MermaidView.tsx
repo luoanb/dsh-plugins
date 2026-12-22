@@ -1,14 +1,17 @@
 /**
  * Rendered Mermaid diagram with the same interaction model as the image
  * lightbox: wheel or pinch zoom around the pointer, drag panning, double-click
- * zoom/fit, keyboard zoom and pan, and a bottom −/percent/+ control.
+ * zoom/fit, keyboard zoom and pan, and a bottom −/percent/+ control. The same
+ * viewer expands into a fullscreen dialog on request.
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { createPortal } from 'react-dom'
 import type {
   CSSProperties, KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent,
-  PointerEvent as ReactPointerEvent, ReactNode,
+  PointerEvent as ReactPointerEvent, ReactNode, Ref,
 } from 'react'
+import { IconCloseOutlineRegular, IconFullscreenOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { renderMermaid } from './mermaid.ts'
 import { getDiagramSettings, subscribeDiagramSettings } from './settings.ts'
 import {
@@ -31,6 +34,10 @@ export interface MermaidViewLabels {
   readonly fit: string
   /** Accessible name of the diagram viewport. */
   readonly viewport: string
+  /** Accessible label of the fullscreen control and the fullscreen dialog. */
+  readonly fullscreen: string
+  /** Accessible label of the fullscreen dialog's close control. */
+  readonly close: string
 }
 
 /** Multiplier of one toolbar or keyboard zoom step. */
@@ -56,6 +63,9 @@ interface Sweep {
 
 export type MermaidViewVariant = 'document' | 'inline'
 
+/** The stage modes this module renders internally. */
+type DiagramStageVariant = MermaidViewVariant | 'fullscreen'
+
 /**
  * Render one Mermaid source into the surrounding document flow.
  * @param props - diagram source, localized status copy, and whether the view
@@ -69,18 +79,15 @@ export function MermaidView({ source, labels, variant = 'inline' }: {
 }): ReactNode {
   const settings = useSyncExternalStore(subscribeDiagramSettings, getDiagramSettings)
   const [rendered, setRendered] = useState<Rendered>({})
-  const stageRef = useRef<HTMLDivElement | null>(null)
-  const touches = useRef(new Map<number, StagePoint>())
-  const sweep = useRef<Sweep | null>(null)
-  const pinch = useRef<{ distance: number; zoom: number } | null>(null)
-  const fitRef = useRef(1)
-  const intrinsicRef = useRef<ImageSize>({ width: 0, height: 0 })
-  const [fit, setFit] = useState(1)
-  const [view, setView] = useState<ImageView>({ zoom: 1, x: 0, y: 0 })
+  const [fullscreen, setFullscreen] = useState(false)
+  const openerRef = useRef<HTMLButtonElement | null>(null)
+  const closeRef = useRef<HTMLButtonElement | null>(null)
+  const restoreFocusRef = useRef(false)
 
   useEffect(() => {
     let live = true
     setRendered({})
+    setFullscreen(false)
     renderMermaid(source, settings).then(
       (svg) => { if (live) setRendered({ svg }) },
       (error: unknown) => {
@@ -90,11 +97,122 @@ export function MermaidView({ source, labels, variant = 'inline' }: {
     return () => { live = false }
   }, [source, settings])
 
+  const openFullscreen = useCallback((): void => {
+    restoreFocusRef.current = true
+    setFullscreen(true)
+  }, [])
+  const closeFullscreen = useCallback((): void => {
+    setFullscreen(false)
+  }, [])
+
+  useEffect(() => {
+    if (!fullscreen) return
+    closeRef.current?.focus()
+    const onKeyDown = (event: globalThis.KeyboardEvent): void => {
+      if (event.defaultPrevented) return
+      if (event.key === 'Escape') { event.stopPropagation(); closeFullscreen() }
+      if (event.key === 'Tab') { event.preventDefault(); closeRef.current?.focus() }
+    }
+    window.addEventListener('keydown', onKeyDown, true)
+    return () => { window.removeEventListener('keydown', onKeyDown, true) }
+  }, [fullscreen, closeFullscreen])
+
+  useEffect(() => {
+    if (fullscreen || !restoreFocusRef.current) return
+    restoreFocusRef.current = false
+    openerRef.current?.focus()
+  }, [fullscreen])
+
   const intrinsic = useMemo<ImageSize | undefined>(
     () => rendered.svg === undefined ? undefined : parseSvgSize(rendered.svg),
     [rendered.svg],
   )
-  intrinsicRef.current = intrinsic ?? intrinsicRef.current
+
+  if (rendered.error !== undefined) {
+    return (
+      <div className={css.failure} data-mermaid-failure="">
+        <p className={css.failureLine}>{`${labels.failed}: ${rendered.error}`}</p>
+        <pre className={css.source}>{source}</pre>
+      </div>
+    )
+  }
+  if (rendered.svg === undefined) {
+    return <div className={css.loading} data-mermaid-loading="">{labels.loading}</div>
+  }
+  if (intrinsic === undefined) {
+    // Without a declared viewport the diagram keeps its own sizing and loses only the zoom controls.
+    return (
+      <div
+        className={css.diagram}
+        data-mermaid-diagram=""
+        // Mermaid under `securityLevel: 'strict'` sanitizes labels and emits no script.
+        dangerouslySetInnerHTML={{ __html: rendered.svg }}
+      />
+    )
+  }
+  return (
+    <>
+      {fullscreen ? null : (
+        <MermaidStage
+          svg={rendered.svg}
+          intrinsic={intrinsic}
+          labels={labels}
+          variant={variant}
+          onFullscreen={openFullscreen}
+          fullscreenButtonRef={openerRef}
+        />
+      )}
+      {fullscreen ? createPortal(
+        <div
+          className={css.lightbox}
+          role="dialog"
+          aria-modal="true"
+          aria-label={labels.fullscreen}
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) closeFullscreen()
+          }}
+        >
+          <div className={css.lightboxStage}>
+            <MermaidStage svg={rendered.svg} intrinsic={intrinsic} labels={labels} variant="fullscreen" />
+            <button
+              ref={closeRef}
+              type="button"
+              className={css.close}
+              aria-label={labels.close}
+              onClick={closeFullscreen}
+            >
+              <IconCloseOutlineRegular size={16} />
+            </button>
+          </div>
+        </div>,
+        document.body,
+      ) : null}
+    </>
+  )
+}
+
+/**
+ * One mounted diagram viewport: fits the SVG, owns its pan/zoom state, and
+ * offers the inline toolbar. The fullscreen rendering uses the same stage
+ * without a second fullscreen control.
+ */
+function MermaidStage({ svg, intrinsic, labels, variant, onFullscreen, fullscreenButtonRef }: {
+  readonly svg: string
+  readonly intrinsic: ImageSize
+  readonly labels: MermaidViewLabels
+  readonly variant: DiagramStageVariant
+  readonly onFullscreen?: (() => void) | undefined
+  readonly fullscreenButtonRef?: Ref<HTMLButtonElement> | undefined
+}): ReactNode {
+  const stageRef = useRef<HTMLDivElement | null>(null)
+  const touches = useRef(new Map<number, StagePoint>())
+  const sweep = useRef<Sweep | null>(null)
+  const pinch = useRef<{ distance: number; zoom: number } | null>(null)
+  const fitRef = useRef(1)
+  const intrinsicRef = useRef<ImageSize>(intrinsic)
+  const [fit, setFit] = useState(1)
+  const [view, setView] = useState<ImageView>({ zoom: 1, x: 0, y: 0 })
+  intrinsicRef.current = intrinsic
 
   const stageSize = useCallback((): ImageSize => {
     const node = stageRef.current
@@ -109,7 +227,6 @@ export function MermaidView({ source, labels, variant = 'inline' }: {
 
   // Fit the diagram once both its intrinsic size and the mounted stage are known.
   useEffect(() => {
-    if (intrinsic === undefined) return
     const stage = stageSize()
     if (stage.width === 0 || stage.height === 0) return
     const nextFit = fitZoom(stage, intrinsic)
@@ -121,7 +238,7 @@ export function MermaidView({ source, labels, variant = 'inline' }: {
   // Keep a fitted view proportional when the preview panel resizes.
   useEffect(() => {
     const node = stageRef.current
-    if (node === null || intrinsic === undefined || typeof ResizeObserver === 'undefined') return
+    if (node === null || typeof ResizeObserver === 'undefined') return
     const observer = new ResizeObserver(() => {
       const stage = { width: node.clientWidth, height: node.clientHeight }
       const previousFit = fitRef.current
@@ -150,12 +267,12 @@ export function MermaidView({ source, labels, variant = 'inline' }: {
 
   useEffect(() => {
     const node = stageRef.current
-    if (node === null || rendered.svg === undefined) return
+    if (node === null) return
     const onWheel = (event: WheelEvent): void => {
       if (event.deltaY === 0) return
       // Inside Markdown, an unmodified wheel scrolls the document; Ctrl/Meta or a
       // trackpad pinch (delivered as ctrl+wheel) zooms the diagram. A whole-file
-      // preview owns the wheel directly.
+      // preview and the fullscreen dialog own the wheel directly.
       if (variant === 'inline' && !event.ctrlKey && !event.metaKey) return
       event.preventDefault()
       const origin = stagePoint(event.clientX, event.clientY)
@@ -166,7 +283,7 @@ export function MermaidView({ source, labels, variant = 'inline' }: {
     }
     node.addEventListener('wheel', onWheel, { passive: false })
     return () => { node.removeEventListener('wheel', onWheel) }
-  }, [rendered.svg, stagePoint, stageSize, variant])
+  }, [svg, stagePoint, stageSize, variant])
 
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>): void => {
     if (event.button !== 0) return
@@ -228,28 +345,6 @@ export function MermaidView({ source, labels, variant = 'inline' }: {
     if (event.key === 'ArrowDown') { event.preventDefault(); panByStep({ x: 0, y: -PAN_STEP }) }
   }
 
-  if (rendered.error !== undefined) {
-    return (
-      <div className={css.failure} data-mermaid-failure="">
-        <p className={css.failureLine}>{`${labels.failed}: ${rendered.error}`}</p>
-        <pre className={css.source}>{source}</pre>
-      </div>
-    )
-  }
-  if (rendered.svg === undefined) {
-    return <div className={css.loading} data-mermaid-loading="">{labels.loading}</div>
-  }
-  if (intrinsic === undefined) {
-    // Without a declared viewport the diagram keeps its own sizing and loses only the zoom controls.
-    return (
-      <div
-        className={css.diagram}
-        data-mermaid-diagram=""
-        // Mermaid under `securityLevel: 'strict'` sanitizes labels and emits no script.
-        dangerouslySetInnerHTML={{ __html: rendered.svg }}
-      />
-    )
-  }
   const canvasStyle = {
     '--mermaid-x': `${String(view.x)}px`,
     '--mermaid-y': `${String(view.y)}px`,
@@ -258,10 +353,13 @@ export function MermaidView({ source, labels, variant = 'inline' }: {
     '--mermaid-w': `${String(intrinsic.width * view.zoom)}px`,
     '--mermaid-h': `${String(intrinsic.height * view.zoom)}px`,
   } as CSSProperties
+  const viewportClass = variant === 'document'
+    ? css.viewportDocument
+    : variant === 'inline' ? css.viewportInline : css.viewportFullscreen
   return (
     <div
       ref={stageRef}
-      className={`${css.viewport} ${variant === 'document' ? css.viewportDocument : css.viewportInline}`}
+      className={`${css.viewport} ${viewportClass}`}
       role="group"
       aria-label={labels.viewport}
       tabIndex={0}
@@ -277,7 +375,7 @@ export function MermaidView({ source, labels, variant = 'inline' }: {
         className={css.canvas}
         style={canvasStyle}
         // Mermaid under `securityLevel: 'strict'` sanitizes labels and emits no script.
-        dangerouslySetInnerHTML={{ __html: rendered.svg }}
+        dangerouslySetInnerHTML={{ __html: svg }}
       />
       <div className={css.toolbar} role="toolbar" aria-label={labels.viewport} onPointerDown={event => { event.stopPropagation() }}>
         <button type="button" className={css.tool} aria-label={labels.zoomOut} onClick={() => { zoomBy(1 / ZOOM_STEP) }}>−</button>
@@ -285,6 +383,18 @@ export function MermaidView({ source, labels, variant = 'inline' }: {
           {`${String(Math.round(view.zoom * 100))}%`}
         </button>
         <button type="button" className={css.tool} aria-label={labels.zoomIn} onClick={() => { zoomBy(ZOOM_STEP) }}>+</button>
+        {onFullscreen === undefined ? null : (
+          <button
+            ref={fullscreenButtonRef}
+            type="button"
+            className={css.tool}
+            aria-label={labels.fullscreen}
+            title={labels.fullscreen}
+            onClick={onFullscreen}
+          >
+            <IconFullscreenOutlineRegular size={16} />
+          </button>
+        )}
       </div>
     </div>
   )

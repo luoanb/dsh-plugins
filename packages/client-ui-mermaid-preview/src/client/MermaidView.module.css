@@ -37,6 +37,52 @@
   border-radius: var(--dsw-radius-lg);
 }
 
+/* Full-viewport dialog that reuses the image lightbox framing. */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--dsw-alias-bg-mask-1);
+  backdrop-filter: var(--dsw-mask-blur);
+}
+
+.lightboxStage {
+  position: absolute;
+  inset: calc(var(--dsh-frame-chrome-top, 0px) + 16px) 16px 16px;
+  overflow: hidden;
+  border-radius: var(--dsw-radius-lg);
+  background: var(--dsw-alias-bg-base);
+  box-shadow: var(--dsw-elevation-prominent);
+  touch-action: none;
+}
+
+.viewportFullscreen {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0.5px solid var(--dsw-alias-border-l2-darkmode-thin);
+  border-radius: 999px;
+  background: var(--dsw-specific-input-major);
+  color: var(--dsw-alias-label-primary);
+  cursor: pointer;
+}
+
+.close:focus-visible {
+  outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+  outline-offset: 3px;
+}
+
 /* Center-relative offset is written by the component on every gesture; size comes from the SVG. */
 .canvas {
   position: absolute;
