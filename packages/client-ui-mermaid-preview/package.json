@@ -1,7 +1,7 @@
 {
   "name": "@luoanb/dsh-client-ui-mermaid-preview",
   "version": "0.1.0",
-  "description": "Mermaid document previews for the workspace file panel: standalone .mmd/.mermaid sources and mermaid fences inside Markdown",
+  "description": "Mermaid document previews and Chat fence rendering: standalone .mmd/.mermaid sources, mermaid fences inside Markdown, and assistant Chat replies",
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",
@@ -21,6 +21,7 @@
   "dsh": {
     "client": {
       "inject": [
+        "@deepseek-ai/dsh-client-ui-chat",
         "@deepseek-ai/dsh-client-ui-sidebar-documentpreview",
         "@deepseek-ai/dsh-client-locale"
       ],
@@ -45,6 +46,7 @@
     "@deepseek-ai/dsh-api-workspace-files": "0.3.0-rc.1",
     "@deepseek-ai/dsh-client-locale": "0.3.0-rc.1",
     "@deepseek-ai/dsh-client-resources": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-chat": "0.3.0-rc.1",
     "@deepseek-ai/dsh-client-ui-plugin-manager": "0.3.0-rc.1",
     "@deepseek-ai/dsh-client-ui-primitives": "0.3.0-rc.1",
     "@deepseek-ai/dsh-client-ui-renderer": "0.3.0-rc.1",

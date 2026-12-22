@@ -11,6 +11,7 @@ Document previews for the workspace file panel, registered through
 |---|---|
 | `*.mmd`, `*.mermaid` | Renders the whole file as one Mermaid diagram |
 | `*.md`, `*.markdown`, `*.mdown`, `*.mkd`, `*.mkdn` | Renders Markdown and draws every ```mermaid fence as a diagram; all other fences keep the shared code and math blocks |
+| Assistant Markdown in the Chat view | Draws each settled ```mermaid / ```mmd fence as a diagram with the same renderer and settings as the document preview; while a message streams the fence stays a code block |
 
 The Markdown implementation registers as an external (`priority: 'extension'`)
 implementation, so it outranks the builtin Markdown viewer and is what a

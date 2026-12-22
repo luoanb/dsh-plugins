@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Mermaid 预览",
-    "description": "在工作区文件面板中绘制 Mermaid 图：独立的 .mmd/.mermaid 源码文件，以及 Markdown 文档内的 ```mermaid 围栏。"
+    "description": "在工作区文件面板和对话回复中绘制 Mermaid 图：独立的 .mmd/.mermaid 源码文件、Markdown 文档内的 ```mermaid 围栏，以及助手 Markdown 中已定稿的 ```mermaid/```mmd 围栏。"
   }
 }

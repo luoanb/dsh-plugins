@@ -10,6 +10,7 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
+import type {} from '@deepseek-ai/dsh-client-ui-chat/client'
 import type {} from '@deepseek-ai/dsh-client-locale/client'
 import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
@@ -17,9 +18,10 @@ import type {} from '@deepseek-ai/dsh-client-ui-sidebar-documentpreview/client'
 import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
 import { DEFAULT_DIAGRAM_SETTINGS, type BrowserDiagramSettings } from '../config.ts'
 import { MermaidConfigPage } from './ConfigPage.tsx'
+import { ChatMermaidFence } from './ChatMermaidFence.tsx'
 import { MarkdownDocumentBody } from './MarkdownDocumentBody.tsx'
 import { MermaidDocumentBody } from './MermaidDocumentBody.tsx'
-import { MARKDOWN_FILE_SUFFIXES, MERMAID_FILE_SUFFIXES } from './fence.ts'
+import { MARKDOWN_FILE_SUFFIXES, MERMAID_FENCE_LANGUAGES, MERMAID_FILE_SUFFIXES } from './fence.ts'
 import { de, en, es, fr, ja, ko, pt, ru, zh, type MermaidPreviewKey } from './locales.ts'
 import { setDiagramSettings, settingsFromSynced } from './settings.ts'
 
@@ -33,6 +35,9 @@ export const MERMAID_FILE_ID = '@luoanb/dsh-client-ui-mermaid-preview/diagram'
 
 /** Implementation id of the Markdown preview that draws Mermaid fences. */
 export const MARKDOWN_ID = '@luoanb/dsh-client-ui-mermaid-preview/markdown'
+
+/** Implementation id of the Chat Markdown fence layers that draw Mermaid diagrams. */
+export const CHAT_FENCE_ID = '@luoanb/dsh-client-ui-mermaid-preview/chat/mermaid-fence'
 
 /** Bundle that declares this plugin's row in its patch. */
 export const BUNDLE_NAME = '@luoanb/dsh-bundle'
@@ -91,6 +96,15 @@ export function apply(ctx: Context, config?: BrowserDiagramSettings): void {
     { name: 'plugins.row.config', key: ROW_CONFIG_KEY, locale: NS },
     MermaidConfigPage,
   )), 'mermaid-preview: row config page')
+
+  // Each language-keyed Chat fence layer shares the document preview's renderer,
+  // live settings and labels. The layer keeps the inner code block while the
+  // message streams and swaps in the diagram once the fence is final.
+  for (const lang of MERMAID_FENCE_LANGUAGES) {
+    ctx.effect(() => ctx.slots.inject('conversation.chat.markdown.fence', () => ctx.slots.register({
+      name: 'conversation.chat.markdown.fence', key: lang, id: CHAT_FENCE_ID, locale: NS,
+    }, ChatMermaidFence)), `mermaid-preview: chat ${lang} fence`)
+  }
 
   ctx.effect(() => {
     const update = (): void => { setDiagramSettings(settingsFromSynced(config)) }
